@@ -16,13 +16,15 @@ public class HealthController {
 
     @GetMapping("/live")
     public ResponseEntity<LiveResponse> getLive() {
-        LiveResponse response = new LiveResponse("alive", DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssxxx").format(ZonedDateTime.now()));
+        LiveResponse response = new LiveResponse("alive", DateTimeFormatter
+                .ofPattern("yyyy-MM-dd'T'HH:mm:ssxxx").format(ZonedDateTime.now()));
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/ready")
     public ResponseEntity<ReadyResponse> getReady() {
-        ReadyResponse response = new ReadyResponse("ready", "not_connected_yet", DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssxxx").format(ZonedDateTime.now()));
+        ReadyResponse response = new ReadyResponse("ready", "not_connected_yet", DateTimeFormatter
+                .ofPattern("yyyy-MM-dd'T'HH:mm:ssxxx").format(ZonedDateTime.now()));
         return ResponseEntity.ok(response);
     }
 }
